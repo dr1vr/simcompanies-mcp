@@ -1,0 +1,7 @@
+node_modules/
+*.log
+logs/
+screenshots/
+.DS_Store
+config.json
+session-data/

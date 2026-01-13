@@ -1,0 +1,22 @@
+{
+  "name": "simcompanies-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for autonomous SIM Companies game management using Claude AI",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "simcompanies-mcp": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["mcp", "simcompanies", "automation", "ai", "game"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "puppeteer": "^22.0.0",
+    "winston": "^3.11.0"
+  }
+}
