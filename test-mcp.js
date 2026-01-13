@@ -127,11 +127,13 @@ server.on('close', (code) => {
   }
 });
 
-// Timeout after 10 seconds
+// Timeout after 30 seconds (MCP server takes time to start with Puppeteer)
 setTimeout(() => {
   if (!startupComplete) {
-    console.error('❌ Timeout: Server did not respond within 10 seconds');
+    console.error('❌ Timeout: Server did not respond within 30 seconds');
+    console.error('   This might be normal if Puppeteer is downloading Chromium.');
+    console.error('   Try running again: node test-mcp.js');
     server.kill();
     process.exit(1);
   }
-}, 10000);
+}, 30000);
