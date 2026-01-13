@@ -29,13 +29,17 @@ export const logger = winston.createLogger({
       filename: join(logsDir, 'activity.log') 
     }),
   ],
+  // Silence console output during MCP operation to avoid stderr conflicts
+  silent: false,
 });
 
-// Log to stderr for MCP (stdout is reserved for protocol)
-logger.add(new winston.transports.Console({
-  format: winston.format.combine(
-    winston.format.colorize(),
-    winston.format.simple()
-  ),
-  stream: process.stderr,
-}));
+// Only log to stderr in non-MCP environments (when explicitly enabled)
+if (process.env.DEBUG_SIMCOMPANIES === 'true') {
+  logger.add(new winston.transports.Console({
+    format: winston.format.combine(
+      winston.format.colorize(),
+      winston.format.simple()
+    ),
+    stream: process.stderr,
+  }));
+}

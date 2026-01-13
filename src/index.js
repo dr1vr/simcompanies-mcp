@@ -272,10 +272,13 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  logger.info('SIM Companies MCP Server started');
+  
+  // Log to file only (stderr would interfere with MCP protocol)
+  logger.info('SIM Companies MCP Server started and connected');
 }
 
 main().catch((error) => {
-  logger.error('Server startup failed', { error });
+  // Log error to file, not stderr
+  logger.error('Server startup failed', { error: error.message, stack: error.stack });
   process.exit(1);
 });
